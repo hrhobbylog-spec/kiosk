@@ -7,184 +7,209 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kiosk">
+<meta name="theme-color" content="#171513">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Archivo:wght@400;500;600&amp;display=swap">
 <title>Kiosk</title>
 <style>
-html,body{margin:0;padding:0;height:100%;background:#0B0C0F;color:#F2F2F0;overflow:hidden;
-  font-family:'Inter','Hiragino Sans','Hiragino Kaku Gothic ProN',system-ui,sans-serif;
+/*
+  テーマ：レコードプレーヤーのある棚。
+  トーレックス（アンプ外装）の黒茶 / 真鍮のパイピング / 生成りの文字。
+*/
+html,body{margin:0;padding:0;height:100%;overflow:hidden;color:#EDE4D3;
+  background-color:#171513;
+  background-image:-webkit-radial-gradient(30% 20%,circle,rgba(201,164,100,.07),rgba(201,164,100,0) 60%),
+    -webkit-repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 4px);
+  background-image:radial-gradient(circle at 30% 20%,rgba(201,164,100,.07),rgba(201,164,100,0) 60%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 4px);
+  font-family:'Archivo','Hiragino Sans','Hiragino Kaku Gothic ProN',system-ui,sans-serif;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-text-size-adjust:100%}
-.jp{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Inter',sans-serif}
-.in{font-family:'Inter','Hiragino Sans',sans-serif}
+.jp{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Archivo',sans-serif}
+.serif{font-family:'Fraunces','Hiragino Mincho ProN','Hiragino Sans',serif}
 .tab{font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum"}
-.muted{color:#9A9DA6}
+.muted{color:#A2988A}
 .fx{display:-webkit-box;display:-webkit-flex;display:flex}
 .col{-webkit-flex-direction:column;flex-direction:column}
 .between{-webkit-justify-content:space-between;justify-content:space-between}
 .center{-webkit-justify-content:center;justify-content:center}
 .aic{-webkit-align-items:center;align-items:center}
-.aie{-webkit-align-items:flex-end;align-items:flex-end}
-.ais{-webkit-align-items:flex-start;align-items:flex-start}
 .aib{-webkit-align-items:baseline;align-items:baseline}
-.grow{-webkit-flex:1;flex:1;min-height:0}
+.grow{-webkit-flex:1;flex:1;min-width:0}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl{font-size:13px;font-weight:500;color:#A2988A;letter-spacing:.02em}
 
 /* 1194×834 の固定ステージを画面に合わせて拡大縮小 */
-#stage{position:absolute;left:0;top:0;width:1194px;height:834px;
-  -webkit-transform-origin:0 0;transform-origin:0 0}
+#stage{position:absolute;left:0;top:0;width:1194px;height:834px;-webkit-transform-origin:0 0;transform-origin:0 0}
 #stage.ready{-webkit-transition:-webkit-transform 3s;transition:transform 3s}
-.card{position:absolute;background:#16181D;border:1px solid #22252C;border-radius:32px;box-sizing:border-box;overflow:hidden;
-  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-#c-clock{left:32px;top:32px;width:747px;height:400px;padding:36px 44px;-webkit-justify-content:space-between;justify-content:space-between}
-#c-weather{left:415.5px;top:452px;width:363px;height:350px;padding:28px;-webkit-justify-content:space-between;justify-content:space-between}
-#c-cal{left:32px;top:452px;width:363px;height:350px;padding:24px 24px 20px}
-#c-music{left:799px;top:32px;width:363px;height:474px;padding:12px}
-#c-week{left:799px;top:526px;width:363px;height:276px;padding:22px 24px}
+.zone{position:absolute}
 
-/* 時計 */
-.cap{font-size:15px;font-weight:500;letter-spacing:.08em}
-#time{font-size:200px;line-height:.85;font-weight:200;letter-spacing:-.04em}
-#sec{font-size:44px;font-weight:300;padding-bottom:6px;margin-left:16px}
-#date{font-size:34px;font-weight:500}
-#weekday{font-size:24px;font-weight:400;margin-left:16px}
-#holiday{font-size:20px;font-weight:500;margin-left:16px}
+/* 時計（左上） */
+#z-clock{left:56px;top:48px;width:624px}
+#time{display:block;font-size:208px;line-height:.86;font-weight:300;letter-spacing:-.035em;
+  font-variation-settings:"opsz" 144;margin-top:22px;margin-left:-8px}
+#time .c{opacity:.45;margin:0 .02em}
+#sec{font-size:44px;font-weight:300;font-style:italic;margin-left:14px;font-variation-settings:"opsz" 144}
+#dateline{margin-top:26px}
+#date{font-size:30px;font-weight:400;font-variation-settings:"opsz" 48}
+#weekday{font-size:20px;margin-left:14px}
+#holiday{font-size:16px;margin-left:14px;padding:3px 10px;border-radius:12px;border:1px solid rgba(217,140,122,.5);color:#E3A493;display:none}
 
-.btbtn{display:none;height:40px;padding:0 16px 0 12px;margin-left:18px;border-radius:20px;background:#22252C;color:#F2F2F0;text-decoration:none;font-size:14px;font-weight:500}
-.btbtn svg{margin-right:6px}
-.btbtn:active{opacity:.6}
+.rule{position:absolute;left:56px;top:418px;width:624px;height:1px;background:rgba(237,228,211,.12)}
 
-/* 天気 */
-#wplace{font-size:17px;font-weight:500}
-#wdesc{font-size:14px;margin-top:4px}
-#wtemp{font-size:96px;font-weight:200;line-height:.9;letter-spacing:-.03em}
-.wmeta{font-size:14px;text-align:right;line-height:1.6}
-#hourly{border-top:1px solid #22252C;padding-top:18px}
-#hourly>div{-webkit-flex:1;flex:1;text-align:center}
-#hourly .h{font-size:13px;display:block}
-#hourly svg{display:block;margin:8px auto}
+/* 天気（左下） */
+#z-wx{left:56px;top:446px;width:624px;height:348px}
+#wnow{margin-top:14px}
+#wicon svg{display:block}
+#wtemp{font-size:92px;font-weight:300;line-height:.9;margin-left:14px;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+#wside{margin-left:18px;font-size:13px;line-height:1.75}
+#wdesc{font-size:15px;color:#EDE4D3}
+.strip{position:absolute;left:0;right:0}
+.strip>div{-webkit-flex:1;flex:1;text-align:center}
+.strip svg{display:block;margin:6px auto}
+#hourly{top:168px}
+#hourly .h{font-size:12px}
 #hourly .t{font-size:15px}
+#week{top:256px;padding-top:12px;border-top:1px solid rgba(237,228,211,.1)}
+#week .d{font-size:13px}
+#week .hl{font-size:13px}
+#week .hi{color:#EDE4D3}
+#week .p{display:block;font-size:11px;color:#94B4D4;height:14px;margin-top:2px}
 
-/* カレンダー */
-.head{font-size:18px;font-weight:500}
-.small{font-size:13px;font-weight:500}
-.wk{margin-top:14px;font-size:12px}
-.wk span,.crow div{width:14.2857%;text-align:center}
-#cal{margin-top:10px}
-.crow div{height:36px;line-height:36px;font-size:15px;color:#D8D9DC}
-.crow .sun{color:#E59A8C}
-.crow .today span{display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;color:#0B0C0F;font-weight:600}
-
-.hint{font-size:14px;line-height:1.7;color:#9A9DA6}
-
-/* 週間予報 */
-.wrow{height:38px;border-top:1px solid #22252C}
-.wrow:first-child{border-top:0}
-.wrow .wd{width:72px;font-size:15px}
-.wrow .wi{width:36px}
-.wrow .wi svg{display:block}
-.wrow .wp{font-size:13px;color:#6FA8FF;width:52px}
-.wrow .lo,.wrow .hi{width:44px;text-align:right;font-size:15px}
-
-/* ミュージック */
-#c-music iframe{width:100%;height:100%;border:0;border-radius:22px;background:transparent}
-.art{width:112px;height:112px;border-radius:18px;background:#2A2D35;-webkit-flex-shrink:0;flex-shrink:0;overflow:hidden}
-/* レコードプレーヤー（Spotify） */
-#tt{display:block;height:100%;color:#F2F2F0;text-decoration:none;position:relative}
-#tt:active .deck{-webkit-transform:scale(.97);transform:scale(.97)}
-.tt-src{font-size:13px;font-weight:500;letter-spacing:.06em}
-#tt-title{font-size:19px;font-weight:500;margin-top:6px}
-.deck{position:relative;width:315px;height:300px;margin:22px auto 0;-webkit-transition:-webkit-transform .15s;transition:transform .15s}
-.platter{position:absolute;left:0;top:10px;width:280px;height:280px;border-radius:50%;background:#0E0F12;box-shadow:0 0 0 1px #22252C}
-.disc{position:absolute;left:10px;top:10px;width:260px;height:260px;border-radius:50%;
-  background:-webkit-repeating-radial-gradient(center,circle,#141518 0,#141518 2px,#1C1D21 3px,#141518 4px);
-  background:repeating-radial-gradient(circle at center,#141518 0,#141518 2px,#1C1D21 3px,#141518 4px);
+/* デッキ（右）：主役のレコードプレーヤー */
+#c-music{position:absolute;left:724px;top:40px;width:422px;height:754px;box-sizing:border-box;padding:28px 32px;border-radius:30px;
+  background:#201D1A;
+  background-image:-webkit-linear-gradient(top,#25211D,#1B1917);background-image:linear-gradient(#25211D,#1B1917);
+  box-shadow:inset 0 0 0 1px rgba(201,164,100,.28),inset 0 0 0 6px #1B1917,inset 0 0 0 7px rgba(201,164,100,.12),0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+.deckhead{height:44px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;padding:0;background:rgba(237,228,211,.07);color:#EDE4D3;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;cursor:pointer}
+.iconbtn:active{background:rgba(237,228,211,.16)}
+#tt{display:block;position:relative;color:#EDE4D3;text-decoration:none}
+.deck{position:relative;width:358px;height:338px;margin-top:22px;-webkit-transition:-webkit-transform .15s;transition:transform .15s}
+#tt:active .deck{-webkit-transform:scale(.98);transform:scale(.98)}
+.platter{position:absolute;left:2px;top:4px;width:324px;height:324px;border-radius:50%;background:#121110;
+  box-shadow:0 0 0 1px rgba(201,164,100,.45),0 14px 30px rgba(0,0,0,.45)}
+.disc{position:absolute;left:14px;top:16px;width:300px;height:300px;border-radius:50%;
+  background:-webkit-repeating-radial-gradient(center,circle,#131211 0,#131211 2px,#1D1B19 3px,#131211 4px);
+  background:repeating-radial-gradient(circle at center,#131211 0,#131211 2px,#1D1B19 3px,#131211 4px);
   -webkit-animation:spin 1.8s linear infinite;animation:spin 1.8s linear infinite;-webkit-transform:translateZ(0);
   -webkit-animation-play-state:paused;animation-play-state:paused}
 #c-music.on .disc{-webkit-animation-play-state:running;animation-play-state:running}
-.label{position:absolute;left:80px;top:80px;width:100px;height:100px;border-radius:50%;background-size:cover;background-position:center;overflow:hidden}
-.label .l1{position:absolute;left:0;right:0;top:22px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.12em;color:#0B0C0F}
-.label .l2{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:9px;letter-spacing:.08em;color:rgba(11,12,15,.7)}
-.spindle{position:absolute;left:125px;top:125px;width:10px;height:10px;border-radius:50%;background:#0B0C0F;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.sheen{position:absolute;left:10px;top:10px;width:260px;height:260px;border-radius:50%;pointer-events:none;
-  background:-webkit-linear-gradient(135deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 45%,rgba(255,255,255,0) 60%);
-  background:linear-gradient(135deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 45%,rgba(255,255,255,0) 60%)}
-.arm{position:absolute;right:0;top:0;-webkit-transform-origin:78px 30px;transform-origin:78px 30px;
-  -webkit-transform:rotate(-10deg);transform:rotate(-10deg);-webkit-transition:-webkit-transform 1.2s;transition:transform 1.2s}
+.label{position:absolute;left:90px;top:90px;width:120px;height:120px;border-radius:50%;background-size:cover;background-position:center;overflow:hidden}
+.label .l1{position:absolute;left:0;right:0;top:30px;text-align:center;font-size:13px;font-style:italic;color:#171513}
+.label .l2{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:10px;color:rgba(23,21,19,.7)}
+.spindle{position:absolute;left:145px;top:145px;width:10px;height:10px;border-radius:50%;background:#C9A464;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.sheen{position:absolute;left:14px;top:16px;width:300px;height:300px;border-radius:50%;pointer-events:none;
+  background:-webkit-linear-gradient(135deg,rgba(255,255,255,0) 32%,rgba(255,240,215,.07) 46%,rgba(255,255,255,0) 60%);
+  background:linear-gradient(135deg,rgba(255,255,255,0) 32%,rgba(255,240,215,.07) 46%,rgba(255,255,255,0) 60%)}
+.arm{position:absolute;right:-6px;top:-8px;-webkit-transform-origin:88px 36px;transform-origin:88px 36px;
+  -webkit-transform:rotate(-13deg);transform:rotate(-13deg);-webkit-transition:-webkit-transform 1.2s;transition:transform 1.2s}
 #c-music.on .arm{-webkit-transform:rotate(0);transform:rotate(0)}
-#tt-stop{display:none;position:absolute;right:20px;top:20px;height:40px;padding:0 14px;border:0;border-radius:20px;background:#22252C;color:#F2F2F0;font-size:14px;z-index:2}
-#tt-stop svg{margin-right:6px}
-#c-music.on #tt-stop{display:-webkit-flex;display:flex}
-#c-music.on .tt-idle{display:none}
-.tt-play{display:none}
-#c-music.on .tt-play{display:inline}
-.tt-go{position:absolute;left:0;right:0;bottom:0;font-size:14px}
-.tt-go svg{margin-left:6px}
+
+#tt-title{font-size:34px;font-weight:400;line-height:1.2;margin-top:40px;font-variation-settings:"opsz" 48}
+#tt-artist{font-size:16px;margin-top:8px;min-height:20px}
+#tt-ctrl{position:absolute;left:32px;right:32px;bottom:30px}
+.bar{height:3px;border-radius:2px;background:rgba(237,228,211,.12);overflow:hidden}
+#sp-fill{height:3px;width:0;background:#C9A464}
+.times{font-size:12px;margin-top:8px}
+.btns{margin-top:14px}
+.mb{width:56px;height:56px;border:0;border-radius:50%;background:transparent;color:#EDE4D3;padding:0;margin:0 18px;cursor:pointer}
+.mb svg{display:block;margin:0 auto}
+.mb.play{width:76px;height:76px;background:#C9A464;color:#171513;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.35)}
+.mb:active{opacity:.6}
+.mb[disabled]{opacity:.25}
+.tt-go{position:absolute;left:32px;right:32px;bottom:34px;font-size:15px;text-align:center}
+.api .tt-go{display:none}
+.noapi #tt-ctrl{display:none}
+#tt-stop{display:none;margin-right:10px;height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(237,228,211,.07);color:#EDE4D3;font-size:14px}
+#c-music.noapi.on #tt-stop{display:block}
+#c-music iframe{width:100%;height:470px;border:0;border-radius:18px;background:transparent;margin-top:22px;display:block}
+.hint{font-size:14px;line-height:1.8;color:#A2988A}
+
 @-webkit-keyframes spin{from{-webkit-transform:rotate(0)}to{-webkit-transform:rotate(360deg)}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-body.night .disc{-webkit-animation-play-state:paused;animation-play-state:paused}
+body.night .disc{-webkit-animation-play-state:paused!important;animation-play-state:paused!important}
+
+/* 出力先の一覧（AirPlay ボタン） */
+#outs{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;box-sizing:border-box;padding:20px 20px 12px;border-radius:24px;
+  background:#2A2622;box-shadow:inset 0 0 0 1px rgba(201,164,100,.3),0 -20px 40px rgba(0,0,0,.4);visibility:hidden;
+  -webkit-transform:translateY(110%);transform:translateY(110%);-webkit-transition:-webkit-transform .35s;transition:transform .35s}
+#outs.open{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
+#outs h3{margin:0;font-size:18px;font-weight:500}
+.dev{width:100%;height:56px;border:0;background:transparent;color:#EDE4D3;padding:0 4px;text-align:left;font-size:15px;border-top:1px solid rgba(237,228,211,.08)}
+.dev:first-child{border-top:0}
+.dev .di{width:36px;color:#A2988A}
+.dev .dt{display:block;font-size:12px;color:#A2988A;margin-top:2px}
+.dev .ck{color:#C9A464}
+.dev:active{background:rgba(237,228,211,.05)}
+#outlist{margin-top:10px}
+
+/* 季節の演出 */
+#glow{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0;-webkit-transition:opacity 3s;transition:opacity 3s}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.th-xmas #glow{opacity:1;background:-webkit-radial-gradient(18% 100%,circle,rgba(176,58,46,.16),rgba(176,58,46,0) 55%);background:radial-gradient(circle at 18% 100%,rgba(176,58,46,.16),rgba(176,58,46,0) 55%)}
+.th-newyear #glow{opacity:1;background:-webkit-radial-gradient(30% 10%,circle,rgba(226,182,92,.16),rgba(226,182,92,0) 60%);background:radial-gradient(circle at 30% 10%,rgba(226,182,92,.16),rgba(226,182,92,0) 60%)}
+.th-winter #glow,.th-snow #glow{opacity:1;background:-webkit-radial-gradient(20% 0%,circle,rgba(170,195,220,.10),rgba(170,195,220,0) 60%);background:radial-gradient(circle at 20% 0%,rgba(170,195,220,.10),rgba(170,195,220,0) 60%)}
+.th-sakura #glow{opacity:1;background:-webkit-radial-gradient(25% 15%,circle,rgba(236,160,184,.13),rgba(236,160,184,0) 60%);background:radial-gradient(circle at 25% 15%,rgba(236,160,184,.13),rgba(236,160,184,0) 60%)}
+.th-tsuyu #glow,.th-rain #glow{opacity:1;background:-webkit-radial-gradient(20% 10%,circle,rgba(110,160,170,.12),rgba(110,160,170,0) 60%);background:radial-gradient(circle at 20% 10%,rgba(110,160,170,.12),rgba(110,160,170,0) 60%)}
+.th-summer #glow{opacity:1;background:-webkit-radial-gradient(20% 90%,circle,rgba(70,110,170,.14),rgba(70,110,170,0) 60%);background:radial-gradient(circle at 20% 90%,rgba(70,110,170,.14),rgba(70,110,170,0) 60%)}
+.th-autumn #glow{opacity:1;background:-webkit-radial-gradient(20% 90%,circle,rgba(190,100,50,.15),rgba(190,100,50,0) 60%);background:radial-gradient(circle at 20% 90%,rgba(190,100,50,.15),rgba(190,100,50,0) 60%)}
+#year.greet{font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:#D8BE8A}
+#modal select{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #3A352F;background:#171513;color:#EDE4D3}
 
 /* 夜間減光・設定 */
 #dim{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 2s;transition:opacity 2s;z-index:5}
 body.night #dim{opacity:.78}
-#gear{position:fixed;right:10px;bottom:6px;width:44px;height:44px;border:0;background:transparent;color:#9A9DA6;opacity:.35;z-index:6;padding:0}
+#gear{position:fixed;left:10px;bottom:6px;width:44px;height:44px;border:0;background:transparent;color:#A2988A;opacity:.4;z-index:6;padding:0}
 #modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);z-index:10;overflow-y:auto;-webkit-overflow-scrolling:touch}
-#modal .box{background:#16181D;border:1px solid #22252C;max-width:640px;margin:30px auto;border-radius:24px;padding:24px 28px}
+#modal .box{background:#201D1A;box-shadow:inset 0 0 0 1px rgba(201,164,100,.28);max-width:640px;margin:30px auto;border-radius:24px;padding:24px 28px}
 #modal h2{margin:0 0 8px;font-weight:500;font-size:20px}
-#modal label{display:block;font-size:13px;color:#9A9DA6;margin:14px 0 6px}
-#modal input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #2A2D35;background:#0B0C0F;color:#F2F2F0;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+#modal label{display:block;font-size:13px;color:#A2988A;margin:14px 0 6px}
+#modal input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #3A352F;background:#171513;color:#EDE4D3;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
 #modal .row>div{-webkit-flex:1;flex:1;margin-right:10px}#modal .row>div:last-child{margin-right:0}
-#modal button{font-size:16px;padding:11px 20px;border-radius:14px;border:0;margin:20px 8px 0 0;background:#2A2D35;color:#F2F2F0}
-#modal button.primary{background:#FF9F45;color:#0B0C0F;font-weight:600}
+#modal button{font-size:16px;padding:11px 20px;border-radius:14px;border:0;margin:20px 8px 0 0;background:#3A352F;color:#EDE4D3}
+#modal button.primary{background:#C9A464;color:#171513;font-weight:600}
+button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.disc{-webkit-animation:none;animation:none}}
 </style>
 </head>
 <body>
+<div id="glow"></div>
+<canvas id="fx"></canvas>
 <div id="stage">
   <!-- 時計 -->
-  <section class="card" id="c-clock">
-    <div class="fx between aic muted"><span class="cap" id="clabel">TOKYO</span><div class="fx aic"><span class="cap" id="year" style="letter-spacing:0"></span><a id="btbtn" class="btbtn fx aic" href="#" aria-label="スピーカーに接続"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"></path></svg><span>スピーカー</span></a></div></div>
-    <div class="fx aie"><span id="time" class="tab">--:--</span><span id="sec" class="tab"></span></div>
-    <div class="fx aib jp"><span id="date"></span><span id="weekday" class="muted"></span><span id="holiday"></span></div>
+  <section class="zone" id="z-clock">
+    <div class="fx between aic"><span class="lbl" id="clabel">Tokyo</span><span class="lbl tab" id="year"></span></div>
+    <span id="time" class="serif tab">--:--</span>
+    <div class="fx aib" id="dateline"><span id="date" class="serif"></span><span id="weekday" class="jp muted"></span><span id="holiday" class="jp"></span><span class="grow"></span><span id="sec" class="serif tab"></span></div>
   </section>
+  <div class="rule"></div>
 
   <!-- 天気 -->
-  <section class="card jp" id="c-weather">
-    <div class="fx between ais">
-      <div><div id="wplace">天気</div><div id="wdesc" class="muted">読み込み中</div></div>
+  <section class="zone jp" id="z-wx">
+    <div class="lbl" id="wplace">天気</div>
+    <div class="fx aic" id="wnow">
       <div id="wicon"></div>
+      <span id="wtemp" class="serif">--°</span>
+      <div id="wside" class="muted"><div id="wdesc">読み込み中</div><div id="whl"></div><div id="whw"></div></div>
     </div>
-    <div class="fx between aie">
-      <span id="wtemp" class="in">--°</span>
-      <div class="wmeta muted"><div id="whl"></div><div id="whw"></div></div>
-    </div>
-    <div class="fx" id="hourly"></div>
+    <div class="fx strip" id="hourly"></div>
+    <div class="fx strip" id="week"></div>
   </section>
 
-  <!-- カレンダー -->
-  <section class="card jp" id="c-cal">
-    <div class="fx between aib"><span class="head" id="month"></span><span class="small acc-c">今日</span></div>
-    <div class="fx wk muted"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
-    <div id="cal" class="in grow fx col between"></div>
-  </section>
-
-  <!-- 週間予報 -->
-  <section class="card jp" id="c-week">
-    <div class="head">週間予報</div>
-    <div id="week" style="margin-top:10px"></div>
-  </section>
-
-  <!-- ミュージック -->
-  <section class="card jp" id="c-music"></section>
+  <!-- デッキ（音楽） -->
+  <section class="jp" id="c-music"></section>
 </div>
 
 <div id="dim"></div>
 <button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
 
 <div id="modal"><div class="box jp">
-  <h2>設定 <span class="muted" style="font-size:13px;font-weight:400">ver 2026-10-24b</span></h2>
+  <h2>設定 <span class="muted" style="font-size:13px;font-weight:400">ver 2026-12-14c</span></h2>
   <div class="fx row">
     <div><label for="s_clockLabel">時計の見出し</label><input id="s_clockLabel"></div>
-    <div><label for="s_accent">アクセント色</label><input id="s_accent" placeholder="#FF9F45"></div>
+    <div><label for="s_accent">アクセント色（空欄で真鍮色）</label><input id="s_accent" placeholder="#C9A464"></div>
   </div>
   <div class="fx row">
     <div><label for="s_place">地名（天気の見出し）</label><input id="s_place"></div>
@@ -192,12 +217,24 @@ body.night #dim{opacity:.78}
     <div><label for="s_lon">経度</label><input id="s_lon" inputmode="decimal"></div>
   </div>
   <button id="s_geo">現在地を使う</button>
-  <label for="s_spinMinutes">レコードを回す時間（分）。Spotifyを開いてからこの時間で止まります</label>
-  <input id="s_spinMinutes" inputmode="numeric">
-  <label for="s_btShortcut">スピーカー接続ショートカットの名前（「ショートカット」アプリでの名前と同じに。空ならボタンを隠す）</label>
-  <input id="s_btShortcut">
   <label for="s_music">Apple Music または Spotify の共有URL（プレイリスト・アルバムなど）</label>
-  <input id="s_music" placeholder="https://music.apple.com/... または https://open.spotify.com/...">
+  <input id="s_music" placeholder="https://open.spotify.com/... または https://music.apple.com/...">
+  <label for="s_spClientId">Spotify 連携の Client ID（developer.spotify.com で作成。空なら連携しない）</label>
+  <input id="s_spClientId" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="hint" style="font-size:13px;margin-top:6px">Redirect URI に登録する値：<span id="s_redirect" style="color:#EDE4D3;-webkit-user-select:text;user-select:text"></span></div>
+  <div class="fx aic"><button id="s_spLogin">Spotify にログイン</button><button id="s_spLogout">ログアウト</button><span class="muted" id="s_spState" style="font-size:13px;margin-top:20px"></span></div>
+  <label for="s_btShortcut">AirPlay・Bluetooth の出力先を選ぶショートカットの名前（空なら一覧に出さない）</label>
+  <input id="s_btShortcut">
+  <label for="s_seasonFx">季節の演出（自動：日付と天気に合わせて切り替え）</label>
+  <select id="s_seasonFx">
+    <option value="auto">自動</option><option value="off">オフ</option>
+    <option value="xmas">試しに表示：クリスマス（雪）</option><option value="newyear">試しに表示：お正月（金色の粒）</option>
+    <option value="winter">試しに表示：冬（粉雪）</option><option value="sakura">試しに表示：春（桜）</option>
+    <option value="tsuyu">試しに表示：梅雨（雨）</option><option value="summer">試しに表示：夏（ホタル）</option>
+    <option value="autumn">試しに表示：秋（落ち葉）</option>
+  </select>
+  <label for="s_spinMinutes">レコードを回す時間（分）。Spotify 連携をしていないときだけ使います</label>
+  <input id="s_spinMinutes" inputmode="numeric">
   <div class="fx row">
     <div><label for="s_nightStart">夜間減光 開始(時)</label><input id="s_nightStart" inputmode="numeric"></div>
     <div><label for="s_nightEnd">夜間減光 終了(時)</label><input id="s_nightEnd" inputmode="numeric"></div>
@@ -210,19 +247,22 @@ body.night #dim{opacity:.78}
 (function () {
   'use strict';
   var W = 1194, H = 834;
-  var DEFAULTS = { clockLabel: 'TOKYO', accent: '#FF9F45', place: '東京都', lat: 35.6812, lon: 139.7671,
-                   music: '', spinMinutes: 60, btShortcut: 'スピーカー接続', nightStart: 23, nightEnd: 6, reloadHours: 6 };
+  var BRASS = '#C9A464';
+  var DEFAULTS = { clockLabel: 'Tokyo', accent: BRASS, place: '東京都', lat: 35.6812, lon: 139.7671,
+                   music: '', spClientId: '', spinMinutes: 60, btShortcut: '出力先', seasonFx: 'auto', nightStart: 23, nightEnd: 6, reloadHours: 6 };
   var KEY = 'kioskCfg';
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
   var cfg = loadCfg();
-  var ACC = /^#[0-9a-f]{3,8}$/i.test(cfg.accent) ? cfg.accent : DEFAULTS.accent;
+  // 旧デザインの既定色（オレンジ）は新しい真鍮色に置き換える
+  if (/^#ff9f45$/i.test(cfg.accent)) cfg.accent = BRASS;
+  var ACC = /^#[0-9a-f]{3,8}$/i.test(cfg.accent) ? cfg.accent : BRASS;
+  if (cfg.clockLabel === 'TOKYO') cfg.clockLabel = 'Tokyo';
   var holidays = {}, lastDay = -1, wakeUntil = 0, jx = 0, jy = 0;
 
   function $(id) { return document.getElementById(id); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 
   function loadCfg() {
     var c = {}, s = null, k;
@@ -257,7 +297,7 @@ body.night #dim{opacity:.78}
   }
 
   /* ---------- アイコン（線画SVG） ---------- */
-  var WHITE = '#F2F2F0', GREY = '#9A9DA6', BLUE = '#6FA8FF';
+  var CREAM = '#EDE4D3', GREY = '#A2988A', BLUE = '#94B4D4';
   function svg(size, sw, body) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke-width="' + sw +
       '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
@@ -265,22 +305,21 @@ body.night #dim{opacity:.78}
   var CLOUD = 'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z';
   var CLOUD_HI = 'M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 15z';
   function icon(code, day, size) {
-    var sw = size > 30 ? 1.5 : 1.6;
+    var sw = size > 30 ? 1.3 : 1.5;
     if (code <= 1) {
       if (!day) return svg(size, sw, '<path stroke="' + GREY + '" d="M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5z"></path>');
       return svg(size, sw, '<g stroke="' + ACC + '"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></g>');
     }
     if (code === 2) {
-      if (!day) return svg(size, sw, '<path stroke="' + GREY + '" d="M14 4.5A5 5 0 0 0 19.5 10"></path><path stroke="' + WHITE + '" d="' + CLOUD + '"></path>');
-      return svg(size, sw, '<g stroke="' + ACC + '"><circle cx="9" cy="9" r="3.5"></circle><path d="M9 2v1.5M9 14.5V16M2 9h1.5M3.9 3.9l1 1M13.1 4.9l1-1M3.9 14.1l1-1"></path></g><path stroke="' + WHITE + '" d="M10.5 20h7a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.3 1.8A2.6 2.6 0 0 0 10.5 20z"></path>');
+      if (!day) return svg(size, sw, '<path stroke="' + GREY + '" d="M14 4.5A5 5 0 0 0 19.5 10"></path><path stroke="' + CREAM + '" d="' + CLOUD + '"></path>');
+      return svg(size, sw, '<g stroke="' + ACC + '"><circle cx="9" cy="9" r="3.5"></circle><path d="M9 2v1.5M9 14.5V16M2 9h1.5M3.9 3.9l1 1M13.1 4.9l1-1M3.9 14.1l1-1"></path></g><path stroke="' + CREAM + '" d="M10.5 20h7a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.3 1.8A2.6 2.6 0 0 0 10.5 20z"></path>');
     }
-    if (code === 3) return svg(size, sw, '<path stroke="' + WHITE + '" d="' + CLOUD + '"></path>');
+    if (code === 3) return svg(size, sw, '<path stroke="' + CREAM + '" d="' + CLOUD + '"></path>');
     if (code === 45 || code === 48) return svg(size, sw, '<path stroke="' + GREY + '" d="M4 9h16M3 13h18M5 17h14"></path>');
     if ((code >= 71 && code <= 77) || code === 85 || code === 86)
-      return svg(size, sw, '<path stroke="' + WHITE + '" d="' + CLOUD_HI + '"></path><path stroke="' + BLUE + '" d="M8 19v.01M12 20v.01M16 19v.01M10 22v.01M14 22v.01" stroke-width="2.4"></path>');
-    if (code >= 95) return svg(size, sw, '<path stroke="' + WHITE + '" d="' + CLOUD_HI + '"></path><path stroke="' + ACC + '" d="M12.5 16l-2 3.5h3l-2 3.5"></path>');
-    // 霧雨・雨・にわか雨
-    return svg(size, sw, '<path stroke="' + WHITE + '" d="' + CLOUD_HI + '"></path><path stroke="' + BLUE + '" d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"></path>');
+      return svg(size, sw, '<path stroke="' + CREAM + '" d="' + CLOUD_HI + '"></path><path stroke="' + BLUE + '" d="M8 19v.01M12 20v.01M16 19v.01M10 22v.01M14 22v.01" stroke-width="2.4"></path>');
+    if (code >= 95) return svg(size, sw, '<path stroke="' + CREAM + '" d="' + CLOUD_HI + '"></path><path stroke="' + ACC + '" d="M12.5 16l-2 3.5h3l-2 3.5"></path>');
+    return svg(size, sw, '<path stroke="' + CREAM + '" d="' + CLOUD_HI + '"></path><path stroke="' + BLUE + '" d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"></path>');
   }
   var LABEL = { 0: '快晴', 1: '晴れ', 2: '晴れ時々くもり', 3: 'くもり', 45: '霧', 48: '霧', 51: '霧雨', 53: '霧雨', 55: '強い霧雨',
     56: '着氷性の霧雨', 57: '着氷性の霧雨', 61: '小雨', 63: '雨', 65: '大雨', 66: '着氷性の雨', 67: '着氷性の雨',
@@ -290,11 +329,11 @@ body.night #dim{opacity:.78}
   /* ---------- 時計 ---------- */
   function tick() {
     var d = new Date();
-    $('time').innerHTML = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    $('time').innerHTML = pad(d.getHours()) + '<span class="c">:</span>' + pad(d.getMinutes());
     $('sec').innerHTML = pad(d.getSeconds());
     if (d.getDate() !== lastDay) {
       lastDay = d.getDate();
-      $('year').innerHTML = d.getFullYear() + '年';
+      fxGreet();
       $('date').innerHTML = (d.getMonth() + 1) + '月' + d.getDate() + '日';
       $('weekday').innerHTML = WD[d.getDay()] + '曜日';
       renderCal(d);
@@ -321,32 +360,30 @@ body.night #dim{opacity:.78}
       if (err) { $('wdesc').innerHTML = '天気を取得できません'; return; }
       var j; try { j = JSON.parse(txt); } catch (e) { return; }
       var c = j.current, hr = j.hourly, dl = j.daily;
-      $('wplace').innerHTML = esc(cfg.place);
+      $('wplace').innerHTML = esc(cfg.place) + 'の天気';
       $('wdesc').innerHTML = LABEL[c.weather_code] || '—';
-      $('wicon').innerHTML = icon(c.weather_code, c.is_day, 56);
+      $('wicon').innerHTML = icon(c.weather_code, c.is_day, 52);
       $('wtemp').innerHTML = Math.round(c.temperature_2m) + '°';
-      $('whl').innerHTML = '最高 ' + Math.round(dl.temperature_2m_max[0]) + '° / 最低 ' + Math.round(dl.temperature_2m_min[0]) + '°';
-      $('whw').innerHTML = '湿度 ' + c.relative_humidity_2m + '% · 風 ' + Math.round(c.wind_speed_10m) + 'm/s';
-      // 現在の時刻の次から4時間ぶん
+      FX.wx = c.weather_code; fxSet(fxPick());
+      $('whl').innerHTML = '最高 ' + Math.round(dl.temperature_2m_max[0]) + '° 最低 ' + Math.round(dl.temperature_2m_min[0]) + '°';
+      $('whw').innerHTML = '湿度 ' + c.relative_humidity_2m + '%　風 ' + Math.round(c.wind_speed_10m) + 'm/s';
       var now = String(c.time).slice(0, 13), idx = 0;
       for (var i = 0; i < hr.time.length; i++) if (hr.time[i].slice(0, 13) === now) { idx = i; break; }
-      var h = '<div><span class="h muted">今</span>' + icon(c.weather_code, c.is_day, 24) +
-        '<span class="t in">' + Math.round(c.temperature_2m) + '°</span></div>';
-      for (var k = idx + 1; k <= idx + 4 && k < hr.time.length; k++) {
-        h += '<div><span class="h muted">' + (+hr.time[k].slice(11, 13)) + '時</span>' + icon(hr.weather_code[k], hr.is_day[k], 24) +
-          '<span class="t in">' + Math.round(hr.temperature_2m[k]) + '°</span></div>';
+      var h = '<div><span class="h muted">今</span>' + icon(c.weather_code, c.is_day, 22) +
+        '<span class="t serif">' + Math.round(c.temperature_2m) + '°</span></div>';
+      for (var k = idx + 1; k <= idx + 6 && k < hr.time.length; k++) {
+        h += '<div><span class="h muted">' + (+hr.time[k].slice(11, 13)) + '時</span>' + icon(hr.weather_code[k], hr.is_day[k], 22) +
+          '<span class="t serif">' + Math.round(hr.temperature_2m[k]) + '°</span></div>';
       }
       $('hourly').innerHTML = h;
-      // 週間予報（明日から5日）
       var w = '';
       for (var q = 1; q < dl.time.length && q <= 5; q++) {
         var dp = dl.time[q].split('-'), dd = new Date(+dp[0], +dp[1] - 1, +dp[2]);
         var pr = dl.precipitation_probability_max ? dl.precipitation_probability_max[q] : null;
-        w += '<div class="fx aic wrow"><span class="wd">' + (q === 1 ? '明日' : WD[dd.getDay()] + '曜日') + '</span>' +
-          '<span class="wi">' + icon(dl.weather_code[q], 1, 24) + '</span>' +
-          '<span class="wp in">' + (pr == null ? '' : pr + '%') + '</span><span class="grow"></span>' +
-          '<span class="lo in muted">' + Math.round(dl.temperature_2m_min[q]) + '°</span>' +
-          '<span class="hi in">' + Math.round(dl.temperature_2m_max[q]) + '°</span></div>';
+        w += '<div><span class="d muted">' + (q === 1 ? '明日' : WD[dd.getDay()]) + '</span>' + icon(dl.weather_code[q], 1, 22) +
+          '<span class="hl tab"><span class="hi">' + Math.round(dl.temperature_2m_max[q]) + '°</span> <span class="muted">' +
+          Math.round(dl.temperature_2m_min[q]) + '°</span></span>' +
+          '<span class="p tab">' + (pr != null && pr >= 30 ? '雨 ' + pr + '%' : '') + '</span></div>';
       }
       $('week').innerHTML = w;
     });
@@ -363,12 +400,17 @@ body.night #dim{opacity:.78}
 
   /* ---------- 月カレンダー ---------- */
   function renderCal(now) {
+    var hol = holidays[ymd(now)];
+    $('holiday').innerHTML = hol ? esc(hol) : '';
+    $('holiday').style.display = hol ? 'inline-block' : 'none';
+    if (!$('cal')) return;
     var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-    $('month').innerHTML = y + '年' + (m + 1) + '月';
+    $('month').innerHTML = (m + 1) + '月';
+    $('monthy').innerHTML = y;
     var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
     var total = Math.ceil((first + days) / 7) * 7, h = '';
     for (var i = 0; i < total; i++) {
-      if (i % 7 === 0) h += '<div class="fx crow">';
+      if (i % 7 === 0) h += '<div class="fx crow tab">';
       var n = i - first + 1, inM = n >= 1 && n <= days, cls = '';
       if (inM) {
         var key = y + '-' + pad(m + 1) + '-' + pad(n);
@@ -381,17 +423,150 @@ body.night #dim{opacity:.78}
     $('cal').innerHTML = h;
     var hol = holidays[ymd(now)];
     $('holiday').innerHTML = hol ? esc(hol) : '';
+    $('holiday').style.display = hol ? 'inline-block' : 'none';
   }
 
-  /* ---------- ミュージック（Apple Music 埋め込み / Spotify はレコードプレーヤー） ---------- */
-  // Spotify の共有URL → { type, id }
+
+  /* ---------- 季節の演出（雪・桜・落ち葉・雨・ホタル・金色の粒） ---------- */
+  var FX = { kind: '', parts: [], last: 0, w: 0, h: 0, wx: null };
+  // 日付から季節を決める（日本の暦に合わせて）
+  function seasonOf(d) {
+    var md = (d.getMonth() + 1) * 100 + d.getDate();
+    if (md >= 1201 && md <= 1225) return 'xmas';
+    if (md >= 1231 || md <= 107) return 'newyear';
+    if (md >= 1226 || md <= 229) return 'winter';
+    if (md >= 320 && md <= 420) return 'sakura';
+    if (md >= 601 && md <= 715) return 'tsuyu';
+    if (md >= 716 && md <= 831) return 'summer';
+    if (md >= 1015 && md <= 1130) return 'autumn';
+    return '';
+  }
+  function isRain(c) { return (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95; }
+  function isSnow(c) { return (c >= 71 && c <= 77) || c === 85 || c === 86; }
+  function fxPick() {
+    var mode = cfg.seasonFx || 'auto';
+    if (mode === 'off') return '';
+    if (mode !== 'auto') return mode;
+    var k = seasonOf(new Date());
+    // 実際の天気が雨・雪ならそちらを優先（クリスマスとお正月はそのまま）
+    if (FX.wx != null && k !== 'xmas' && k !== 'newyear') {
+      if (isSnow(FX.wx)) return 'snow';
+      if (isRain(FX.wx)) return 'rain';
+    }
+    return k;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var PAL = { sakura: ['#F2C9D3', '#EBB4C4', '#F7DCE3'], autumn: ['#C4683A', '#D9913E', '#9C4A2E', '#B7832F'] };
+  function fxNew(k, init) {
+    var w = FX.w, h = FX.h, p = { x: rnd(0, w), y: init ? rnd(0, h) : -20, t: rnd(0, 6.28) };
+    if (k === 'snow' || k === 'winter' || k === 'xmas') { p.r = rnd(1, k === 'winter' ? 2.4 : 3.2); p.vy = rnd(18, 48) * (p.r / 2); p.a = rnd(.45, .9); p.sw = rnd(10, 30); }
+    else if (k === 'sakura') { p.r = rnd(4, 7); p.vy = rnd(25, 50); p.vx = rnd(10, 30); p.rot = rnd(0, 6.28); p.vr = rnd(-1.5, 1.5); p.c = PAL.sakura[Math.floor(rnd(0, 3))]; p.sw = rnd(15, 35); }
+    else if (k === 'autumn') { p.r = rnd(6, 10); p.vy = rnd(30, 60); p.vx = rnd(-10, 10); p.rot = rnd(0, 6.28); p.vr = rnd(-1.2, 1.2); p.c = PAL.autumn[Math.floor(rnd(0, 4))]; p.sw = rnd(20, 45); }
+    else if (k === 'rain' || k === 'tsuyu') { p.l = rnd(12, 22); p.vy = rnd(520, 700); p.a = rnd(.12, .28); if (!init) p.y = rnd(-60, 0); }
+    else if (k === 'summer') { p.y = rnd(h * .35, h); p.vx = rnd(-12, 12); p.vy = rnd(-8, 8); p.r = rnd(1.5, 2.6); p.ph = rnd(0, 6.28); p.sp = rnd(.6, 1.4); }
+    else if (k === 'newyear') { p.r = rnd(1.2, 2.6); p.vy = rnd(10, 24); p.ph = rnd(0, 6.28); p.sw = rnd(8, 20); }
+    return p;
+  }
+  var FXN = { xmas: 70, winter: 40, snow: 60, sakura: 26, autumn: 18, rain: 80, tsuyu: 80, summer: 16, newyear: 36 };
+  function fxResize() {
+    var c = $('fx'); FX.w = c.width = window.innerWidth; FX.h = c.height = window.innerHeight;
+  }
+  function fxSet(k) {
+    if (k === FX.kind) return;
+    FX.kind = k; FX.parts = [];
+    document.documentElement.className = k ? 'th-' + k : '';
+    for (var i = 0; i < (FXN[k] || 0); i++) FX.parts.push(fxNew(k, true));
+    if (!k) { var c = $('fx'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    fxGreet();
+  }
+  function fxGreet() {
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), g = '';
+    if (FX.kind === 'xmas' && md >= 1224) g = 'Merry Christmas';
+    if (FX.kind === 'newyear' && md >= 101 && md <= 103) g = '謹賀新年';
+    $('year').innerHTML = g ? esc(g) : d.getFullYear();
+    $('year').className = 'lbl tab' + (g ? ' greet' : '');
+  }
+  function fxDraw(now) {
+    var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame;
+    raf(fxDraw);
+    if (!FX.kind || document.hidden || document.body.className === 'night') return;
+    if (now - FX.last < 33) return;  // 30fps に抑える（古いiPad向け）
+    var dt = Math.min(.1, (now - FX.last) / 1000); FX.last = now;
+    var c = $('fx'), x = c.getContext('2d'), k = FX.kind, w = FX.w, h = FX.h;
+    x.clearRect(0, 0, w, h);
+    for (var i = 0; i < FX.parts.length; i++) {
+      var p = FX.parts[i];
+      p.t += dt;
+      if (k === 'snow' || k === 'winter' || k === 'xmas') {
+        p.y += p.vy * dt;
+        x.globalAlpha = p.a; x.fillStyle = '#F4EEE4';
+        x.beginPath(); x.arc(p.x + Math.sin(p.t * .8) * p.sw, p.y, p.r, 0, 6.283); x.fill();
+      } else if (k === 'sakura' || k === 'autumn') {
+        p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.t) * p.sw) * dt; p.rot += p.vr * dt;
+        x.save(); x.globalAlpha = k === 'sakura' ? .85 : .8; x.fillStyle = p.c;
+        x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, Math.abs(Math.cos(p.t * 1.6)) * .7 + .3);
+        x.beginPath();
+        if (k === 'sakura') { x.ellipse ? x.ellipse(0, 0, p.r, p.r * .62, 0, 0, 6.283) : x.arc(0, 0, p.r * .7, 0, 6.283); }
+        else { x.moveTo(0, -p.r); x.quadraticCurveTo(p.r * .8, 0, 0, p.r); x.quadraticCurveTo(-p.r * .8, 0, 0, -p.r); }
+        x.fill(); x.restore();
+      } else if (k === 'rain' || k === 'tsuyu') {
+        p.y += p.vy * dt; p.x -= p.vy * .08 * dt;
+        x.globalAlpha = p.a; x.strokeStyle = '#BFD3DD'; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x + p.l * .08, p.y - p.l); x.stroke();
+      } else if (k === 'summer') {
+        p.x += (p.vx + Math.sin(p.t * .7) * 10) * dt; p.y += (p.vy + Math.cos(p.t * .5) * 8) * dt;
+        var a = Math.max(0, Math.sin(p.t * p.sp + p.ph));
+        var g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+        g.addColorStop(0, 'rgba(214,240,140,' + (.85 * a) + ')'); g.addColorStop(1, 'rgba(214,240,140,0)');
+        x.globalAlpha = 1; x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * 6, 0, 6.283); x.fill();
+        if (p.x < -30 || p.x > w + 30 || p.y < h * .2 || p.y > h + 30) FX.parts[i] = fxNew(k, true);
+        continue;
+      } else if (k === 'newyear') {
+        p.y += p.vy * dt;
+        x.globalAlpha = .35 + .55 * Math.abs(Math.sin(p.t * 2 + p.ph)); x.fillStyle = '#E2C07A';
+        var px = p.x + Math.sin(p.t * .6) * p.sw, s2 = p.r * 2.2;
+        x.beginPath(); x.moveTo(px, p.y - s2); x.lineTo(px + p.r * .5, p.y); x.lineTo(px, p.y + s2); x.lineTo(px - p.r * .5, p.y); x.closePath(); x.fill();
+        x.beginPath(); x.moveTo(px - s2, p.y); x.lineTo(px, p.y + p.r * .5); x.lineTo(px + s2, p.y); x.lineTo(px, p.y - p.r * .5); x.closePath(); x.fill();
+      }
+      if (p.y > h + 30) FX.parts[i] = fxNew(k, false);
+    }
+    x.globalAlpha = 1;
+  }
+  function fxInit() {
+    fxResize();
+    window.addEventListener('resize', fxResize, false);
+    fxSet(fxPick());
+    setInterval(function () { fxSet(fxPick()); }, 10 * 60e3);
+    var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame;
+    if (raf) raf(fxDraw);
+  }
+
+  /* ---------- 音楽 ---------- */
   function parseSpotify(u) {
     var m = /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|episode|show|artist)\/([A-Za-z0-9]+)/i.exec(u || '');
     return m ? { type: m[1].toLowerCase(), id: m[2] } : null;
   }
-  var KIND = { playlist: 'PLAYLIST', album: 'ALBUM', track: 'SINGLE', episode: 'EPISODE', show: 'PODCAST', artist: 'ARTIST' };
+  var KIND = { playlist: 'Playlist', album: 'Album', track: 'Single', episode: 'Episode', show: 'Podcast', artist: 'Artist' };
+  var I_AIRPLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M6.3 17.2a8 8 0 1 1 11.4 0"></path><path d="M8.8 14.6a4.5 4.5 0 1 1 6.4 0"></path><path d="M12 15l4.5 6h-9z" fill="currentColor" stroke="none"></path></svg>';
+  var I_PLAY = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"></path></svg>';
+  var I_PAUSE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+  var I_PREV = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.2" height="14" rx="1"></rect><path d="M20 5v14L8.5 12z"></path></svg>';
+  var I_NEXT = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="17.8" y="5" width="2.2" height="14" rx="1"></rect><path d="M4 5v14l11.5-7z"></path></svg>';
+  var I_DEV = {
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M11 18h2"></path>',
+    tablet: '<rect x="4.5" y="3" width="15" height="18" rx="2"></rect><path d="M11 18h2"></path>',
+    computer: '<rect x="3" y="5" width="18" height="11" rx="1.5"></rect><path d="M2 19h20"></path>',
+    speaker: '<rect x="6" y="3" width="12" height="18" rx="2"></rect><circle cx="12" cy="14" r="3"></circle><path d="M12 7v.01"></path>',
+    airplay: '<path d="M6.3 17.2a8 8 0 1 1 11.4 0"></path><path d="M8.8 14.6a4.5 4.5 0 1 1 6.4 0"></path><path d="M12 15l4.5 6h-9z"></path>'
+  };
+  function devIcon(type) {
+    var t = String(type || '').toLowerCase();
+    var k = t === 'smartphone' ? 'phone' : t === 'tablet' ? 'tablet' : t === 'computer' ? 'computer' : t === 'airplay' ? 'airplay' : 'speaker';
+    return svg(22, 1.5, '<g stroke="currentColor">' + I_DEV[k] + '</g>');
+  }
 
-  // 回転状態：タップから一定時間だけ回す（Spotifyの再生状態は取得できないため）
+  // Spotify 連携なしのとき：タップから一定時間だけ回す
   var TT_KEY = 'kioskSpinUntil', ttOn = false;
   function ttUntil() { try { return +localStorage.getItem(TT_KEY) || 0; } catch (e) { return 0; } }
   function ttSpin(on, restore) {
@@ -400,50 +575,306 @@ body.night #dim{opacity:.78}
       var until = on ? Date.now() + (+cfg.spinMinutes > 0 ? +cfg.spinMinutes : 60) * 60e3 : 0;
       try { localStorage.setItem(TT_KEY, String(until)); } catch (e) {}
     }
-    $('c-music').className = 'card jp' + (on ? ' on' : '');
+    $('c-music').className = 'jp noapi' + (on ? ' on' : '');
   }
 
-  // レコードが回るカード。タップで Spotify アプリの該当ページを開く
+  /* ---------- Spotify 連携（Web API。Premium・Client ID が必要） ---------- */
+  var SPK = 'kioskSpTok', SPV = 'kioskSpPkce';
+  var SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing';
+  var ttSp = null, ttDef = { title: '', art: '' }, spSt = null, spArt = null, spMsg = '', spMsgUntil = 0;
+
+  function spRedirect() { return location.protocol + '//' + location.host + location.pathname.replace(/index\.html$/, ''); }
+  function spTok() { try { return JSON.parse(localStorage.getItem(SPK)) || null; } catch (e) { return null; } }
+  function spSave(t) { try { if (t) localStorage.setItem(SPK, JSON.stringify(t)); else localStorage.removeItem(SPK); } catch (e) {} }
+  function spOn() { return !!(cfg.spClientId && spTok()); }
+  function b64u(bytes) {
+    var str = ''; for (var i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function form(o) { var a = []; for (var k in o) a.push(encodeURIComponent(k) + '=' + encodeURIComponent(o[k])); return a.join('&'); }
+
+  function req(method, url, body, headers, cb) {
+    var done = false, x = new XMLHttpRequest();
+    function fin(st, txt) { if (done) return; done = true; var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {} cb(st, j); }
+    try {
+      x.open(method, url, true);
+      x.timeout = 15000;
+      for (var k in headers) x.setRequestHeader(k, headers[k]);
+      x.onreadystatechange = function () { if (x.readyState === 4) fin(x.status, x.responseText); };
+      x.ontimeout = function () { fin(0, ''); };
+      x.send(body == null ? null : body);
+    } catch (e) { fin(0, ''); }
+  }
+
+  function spLogin(clientId) {
+    var c = window.crypto, sub = c && c.subtle;
+    if (!clientId) { alert('Client ID を入力してください'); return; }
+    if (!sub || !c.getRandomValues || !window.TextEncoder) { alert('この端末ではログインできません（HTTPSのページで開いてください）'); return; }
+    var r = new Uint8Array(48), st = new Uint8Array(12);
+    c.getRandomValues(r); c.getRandomValues(st);
+    var ver = b64u(r), state = b64u(st);
+    sub.digest('SHA-256', new TextEncoder().encode(ver)).then(function (h) {
+      try { localStorage.setItem(SPV, JSON.stringify({ v: ver, s: state })); } catch (e) {}
+      location.href = 'https://accounts.spotify.com/authorize?' + form({
+        client_id: clientId, response_type: 'code', redirect_uri: spRedirect(),
+        code_challenge_method: 'S256', code_challenge: b64u(new Uint8Array(h)), scope: SCOPES, state: state
+      });
+    }, function () { alert('ログインの準備に失敗しました'); });
+  }
+
+  function spCallback(done) {
+    var q = {}, parts = location.search.replace(/^\?/, '').split('&');
+    for (var i = 0; i < parts.length; i++) { var kv = parts[i].split('='); if (kv[0]) q[kv[0]] = decodeURIComponent(kv[1] || ''); }
+    if (!q.code && !q.error) { done(); return; }
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    var p = null; try { p = JSON.parse(localStorage.getItem(SPV)); localStorage.removeItem(SPV); } catch (e) {}
+    if (q.error) { spNotice('Spotifyのログインがキャンセルされました'); done(); return; }
+    if (!p || p.s !== q.state) { spNotice('ログインをやり直してください（ホーム画面のアプリから操作してください）'); done(); return; }
+    req('POST', 'https://accounts.spotify.com/api/token', form({
+      grant_type: 'authorization_code', code: q.code, redirect_uri: spRedirect(), client_id: cfg.spClientId, code_verifier: p.v
+    }), { 'Content-Type': 'application/x-www-form-urlencoded' }, function (st, j) {
+      if (st === 200 && j && j.access_token) spSave({ a: j.access_token, r: j.refresh_token, e: Date.now() + (j.expires_in - 60) * 1000 });
+      else spNotice('ログインに失敗しました（' + ((j && (j.error_description || j.error)) || st) + '）');
+      done();
+    });
+  }
+
+  function spAccess(cb, force) {
+    var t = spTok();
+    if (!t) { cb(null); return; }
+    if (!force && t.e > Date.now()) { cb(t.a); return; }
+    req('POST', 'https://accounts.spotify.com/api/token', form({ grant_type: 'refresh_token', refresh_token: t.r, client_id: cfg.spClientId }),
+      { 'Content-Type': 'application/x-www-form-urlencoded' }, function (st, j) {
+        if (st === 200 && j && j.access_token) {
+          spSave({ a: j.access_token, r: j.refresh_token || t.r, e: Date.now() + (j.expires_in - 60) * 1000 });
+          cb(j.access_token);
+        } else {
+          if (st === 400) { spSave(null); spNotice('Spotifyのログインが切れました。設定からログインし直してください'); }
+          cb(null);
+        }
+      });
+  }
+
+  function spApi(method, path, body, cb, retried) {
+    spAccess(function (tok) {
+      if (!tok) { cb && cb(0, null); return; }
+      var h = { Authorization: 'Bearer ' + tok };
+      if (body != null) h['Content-Type'] = 'application/json';
+      req(method, 'https://api.spotify.com/v1' + path, body == null ? null : JSON.stringify(body), h, function (st, j) {
+        if (st === 401 && !retried) { spAccess(function () { spApi(method, path, body, cb, true); }, true); return; }
+        cb && cb(st, j);
+      });
+    });
+  }
+
+  function spNotice(m) { spMsg = m; spMsgUntil = Date.now() + 8000; if ($('tt-artist')) spRender(); }
+
+  function spPoll() {
+    if (document.hidden) return;
+    spApi('GET', '/me/player?additional_types=episode', null, function (st, j) {
+      if (st === 200 && j && j.item) {
+        var it = j.item, imgs = (it.album && it.album.images) || it.images || (it.show && it.show.images) || [];
+        var who = it.artists ? it.artists.map(function (a) { return a.name; }).join(', ') : (it.show ? it.show.name : '');
+        spSt = { playing: !!j.is_playing, pos: j.progress_ms || 0, dur: it.duration_ms || 0, at: Date.now(),
+                 title: it.name, artist: who, art: imgs.length ? imgs[0].url : '', device: j.device ? j.device.name : '' };
+      } else if (st === 204 || st === 200) {
+        spSt = { none: true };
+      } else if (st === 403) {
+        spSt = { none: true }; spNotice('Spotifyに拒否されました（Premium・ユーザー登録を確認）');
+      } else return;
+      spRender();
+    });
+  }
+
+  function spLabel(art) {
+    var l = $('tt-label');
+    if (!l || art === spArt) return;
+    spArt = art;
+    if (art) { l.style.backgroundImage = 'url("' + String(art).replace(/["\\]/g, '') + '")'; l.innerHTML = ''; }
+    else {
+      l.style.backgroundImage = '';
+      l.innerHTML = '<div class="l1 serif">' + (KIND[ttSp.type] || 'Spotify') + '</div><div class="l2">33⅓ rpm</div>';
+    }
+  }
+  function ttShowDefault() {
+    if (!$('tt-title')) return;
+    $('tt-title').innerHTML = esc(ttDef.title || 'プレイリスト');
+    spLabel(ttDef.art);
+  }
+
+  function spRender() {
+    if (!spOn()) return;
+    var playing = spSt && !spSt.none && spSt.playing;
+    $('c-music').className = 'jp api' + (playing ? ' on' : '');
+    var sub = '', head = 'Spotify';
+    if (!spSt || spSt.none) {
+      ttShowDefault();
+      sub = '再生していません。レコードをタップすると再生します';
+    } else {
+      $('tt-title').innerHTML = esc(spSt.title || '');
+      sub = spSt.artist || '';
+      spLabel(spSt.art);
+      if (spSt.device) head = spSt.device + ' で再生中';
+    }
+    if (spMsg && Date.now() < spMsgUntil) sub = spMsg;
+    $('tt-artist').innerHTML = esc(sub);
+    $('tt-head').innerHTML = esc(head);
+    $('sp-play').innerHTML = playing ? I_PAUSE : I_PLAY;
+    $('sp-play').setAttribute('aria-label', playing ? '一時停止' : '再生');
+    var idle = !spSt || spSt.none;
+    $('sp-prev').disabled = idle; $('sp-next').disabled = idle;
+    spTime();
+  }
+  function spTime() {
+    if (!spSt || spSt.none) { $('sp-fill').style.width = '0'; $('sp-cur').innerHTML = '0:00'; $('sp-rem').innerHTML = '-0:00'; return; }
+    var pos = spSt.pos + (spSt.playing ? Date.now() - spSt.at : 0);
+    if (spSt.dur) pos = Math.min(pos, spSt.dur);
+    $('sp-fill').style.width = (spSt.dur ? pos / spSt.dur * 100 : 0) + '%';
+    $('sp-cur').innerHTML = mmss(pos / 1000);
+    $('sp-rem').innerHTML = '-' + mmss((spSt.dur - pos) / 1000);
+  }
+  function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + pad(t % 60); }
+  function spLater() { setTimeout(spPoll, 700); setTimeout(spPoll, 2500); }
+
+  function spStartContext() {
+    spApi('GET', '/me/player/devices', null, function (st, j) {
+      var ds = (j && j.devices) || [], d = null;
+      for (var i = 0; i < ds.length; i++) if (ds[i].is_active) d = ds[i];
+      if (!d && ds.length) d = ds[0];
+      if (!d) {
+        spNotice('Spotifyアプリを開いてから、もう一度タップしてください');
+        location.href = 'spotify:' + ttSp.type + ':' + ttSp.id;
+        return;
+      }
+      var uri = 'spotify:' + ttSp.type + ':' + ttSp.id;
+      var body = ttSp.type === 'track' || ttSp.type === 'episode' ? { uris: [uri] } : { context_uri: uri };
+      spApi('PUT', '/me/player/play?device_id=' + encodeURIComponent(d.id), body, function (st2) {
+        if (st2 === 403) spNotice('再生できませんでした（Premiumが必要です）');
+        spLater();
+      });
+    });
+  }
+  function spToggle() {
+    if (!spSt || spSt.none) { spStartContext(); return; }
+    var was = spSt.playing;
+    spSt.pos += was ? Date.now() - spSt.at : 0; spSt.at = Date.now(); spSt.playing = !was; spRender();
+    spApi('PUT', was ? '/me/player/pause' : '/me/player/play', null, function (st) {
+      if (st === 404) { spSt = { none: true }; spStartContext(); return; }
+      spLater();
+    });
+  }
+
+  function spStart() {
+    $('tt').onclick = function (e) { e.preventDefault(); spToggle(); };
+    $('sp-play').onclick = spToggle;
+    $('sp-next').onclick = function () { spApi('POST', '/me/player/next', null, spLater); };
+    $('sp-prev').onclick = function () { spApi('POST', '/me/player/previous', null, spLater); };
+    spRender();
+    spPoll();
+    setInterval(spPoll, 5000);
+    setInterval(function () { if (spSt && spSt.playing) spTime(); }, 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) spPoll(); }, false);
+  }
+
+  /* ---------- 出力先（AirPlay ボタン） ---------- */
+  function runShortcut() { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(cfg.btShortcut); }
+  function outRow(iconHtml, name, sub, checked, id) {
+    return '<button class="dev fx aic"' + (id ? ' data-id="' + esc(id) + '"' : ' data-sc="1"') + '>' +
+      '<span class="di">' + iconHtml + '</span><span class="grow"><span class="ell" style="display:block">' + esc(name) + '</span>' +
+      (sub ? '<span class="dt">' + esc(sub) + '</span>' : '') + '</span>' +
+      (checked ? '<span class="ck">' + svg(20, 2, '<path stroke="currentColor" d="M5 12.5l4.5 4.5L19 7.5"></path>') + '</span>' : '') + '</button>';
+  }
+  function outRender(devs, note) {
+    var h = '';
+    for (var i = 0; i < devs.length; i++) h += outRow(devIcon(devs[i].type), devs[i].name, devs[i].is_active ? '再生中の出力先' : 'Spotify Connect', devs[i].is_active, devs[i].id);
+    if (cfg.btShortcut) h += outRow(devIcon('airplay'), 'AirPlay・Bluetooth', 'ショートカット「' + cfg.btShortcut + '」で選ぶ', false, null);
+    if (note) h += '<div class="hint" style="padding:10px 4px">' + esc(note) + '</div>';
+    if (!h) h = '<div class="hint" style="padding:10px 4px">出力先がありません。設定でショートカットの名前を入れると、AirPlay・Bluetooth の機器を選べます。</div>';
+    $('outlist').innerHTML = h;
+    var bs = $('outlist').getElementsByTagName('button');
+    for (var k = 0; k < bs.length; k++) bs[k].onclick = outPick;
+  }
+  function outPick() {
+    var id = this.getAttribute('data-id');
+    outClose();
+    if (!id) { runShortcut(); return; }
+    var playing = spSt && !spSt.none && spSt.playing;
+    spApi('PUT', '/me/player', { device_ids: [id], play: !!playing }, function (st) {
+      if (st === 404) spNotice('その機器に切り替えられませんでした');
+      spLater();
+    });
+  }
+  function outOpen() {
+    if (!spOn()) {
+      if (cfg.btShortcut) { runShortcut(); return; }
+      outRender([], 'Spotify 連携をすると、Spotify Connect 対応の機器もここで選べます。');
+    } else {
+      outRender([], '機器を探しています…');
+      spApi('GET', '/me/player/devices', null, function (st, j) {
+        var ds = (j && j.devices) || [];
+        outRender(ds, ds.length ? '' : 'Spotify Connect の機器が見つかりません。Spotifyアプリを開くと表示されます。');
+      });
+    }
+    $('outs').className = 'open';
+  }
+  function outClose() { $('outs').className = ''; }
+
+  /* ---------- デッキの組み立て ---------- */
+  var ARM = '<svg class="arm" width="120" height="290" viewBox="0 0 120 290" fill="none" aria-hidden="true">' +
+    '<circle cx="88" cy="36" r="24" fill="#2B2724" stroke="rgba(201,164,100,.45)" stroke-width="1.5"></circle>' +
+    '<circle cx="88" cy="36" r="9" fill="#C9A464"></circle>' +
+    '<path d="M88 36 L96 182 L36 246" stroke="#C9A464" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+    '<rect x="16" y="238" width="30" height="18" rx="3" transform="rotate(42 31 247)" fill="#D8BE8A"></rect>' +
+    '<rect x="100" y="8" width="14" height="22" rx="3" fill="#2B2724" stroke="rgba(201,164,100,.45)" stroke-width="1.5"></rect></svg>';
+
+  function deckHead(text) {
+    return '<div class="deckhead fx between aic"><span class="lbl ell" id="tt-head">' + esc(text) + '</span>' +
+      '<div class="fx aic"><button id="tt-stop" aria-label="回転を止める">止める</button>' +
+      '<button class="iconbtn" id="outbtn" aria-label="出力先を選ぶ">' + I_AIRPLAY + '</button></div></div>';
+  }
+  var OUTS = '<div id="outs"><div class="fx between aic"><h3>出力先</h3>' +
+    '<button class="iconbtn" id="outclose" aria-label="閉じる">' + svg(18, 2, '<path stroke="currentColor" d="M6 6l12 12M18 6L6 18"></path>') + '</button></div>' +
+    '<div id="outlist"></div></div>';
+  function wireOut() { $('outbtn').onclick = outOpen; $('outclose').onclick = outClose; }
+
   function renderTurntable(sp) {
     var box = $('c-music');
-    box.style.padding = '24px';
-    box.innerHTML =
-      '<a id="tt" href="spotify:' + sp.type + ':' + sp.id + '" aria-label="Spotifyで開く">' +
-        '<div class="tt-src" style="color:' + ACC + '">SPOTIFY</div>' +
-        '<div class="ell" id="tt-title">プレイリスト</div>' +
+    ttSp = sp;
+    box.innerHTML = deckHead('Spotify') +
+      '<a id="tt" href="spotify:' + sp.type + ':' + sp.id + '" aria-label="レコード（タップで再生）">' +
         '<div class="deck">' +
           '<div class="platter"></div>' +
-          '<div class="disc"><div class="label" id="tt-label" style="background-color:' + ACC + '">' +
-            '<div class="l1 in">' + (KIND[sp.type] || 'SPOTIFY') + '</div><div class="l2 in">33⅓ RPM</div></div>' +
-            '<div class="spindle"></div></div>' +
-          '<div class="sheen"></div>' +
-          '<svg class="arm" width="110" height="250" viewBox="0 0 110 250" fill="none" aria-hidden="true">' +
-            '<circle cx="78" cy="30" r="20" fill="#22252C" stroke="#2F333B" stroke-width="2"></circle>' +
-            '<circle cx="78" cy="30" r="7" fill="#9A9DA6"></circle>' +
-            '<path d="M78 30 L84 150 L52 205" stroke="#C9CBD0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>' +
-            '<rect x="34" y="198" width="26" height="16" rx="3" transform="rotate(32 47 206)" fill="#C9CBD0"></rect>' +
-          '</svg>' +
+          '<div class="disc"><div class="label" id="tt-label" style="background-color:' + ACC + '"></div><div class="spindle"></div></div>' +
+          '<div class="sheen"></div>' + ARM +
         '</div>' +
-        '<div class="tt-go fx aic center muted"><span class="tt-idle">タップして Spotify で再生</span><span class="tt-play">Spotify を開く</span>' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>' +
-        '</div>' +
+        '<div class="ell serif" id="tt-title">プレイリスト</div>' +
+        '<div class="ell muted" id="tt-artist"></div>' +
       '</a>' +
-      '<button id="tt-stop" class="aic" aria-label="回転を止める"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>停止</button>';
-    box.style.position = 'absolute';
-    $('tt').onclick = function () { ttSpin(true); };
-    $('tt-stop').onclick = function () { ttSpin(false); };
-    ttSpin(ttUntil() > Date.now(), true);
-    setInterval(function () { if (ttOn && ttUntil() <= Date.now()) ttSpin(false); }, 30000);
-    // タイトルとジャケットを取得（取れなければ既定の表示のまま）
+      '<div class="tt-go muted">レコードをタップすると Spotify で再生します</div>' +
+      '<div id="tt-ctrl">' +
+        '<div class="bar"><div id="sp-fill"></div></div>' +
+        '<div class="fx between muted tab times"><span id="sp-cur">0:00</span><span id="sp-rem">-0:00</span></div>' +
+        '<div class="fx aic center btns">' +
+          '<button class="mb" id="sp-prev" aria-label="前の曲">' + I_PREV + '</button>' +
+          '<button class="mb play" id="sp-play" aria-label="再生">' + I_PLAY + '</button>' +
+          '<button class="mb" id="sp-next" aria-label="次の曲">' + I_NEXT + '</button>' +
+        '</div>' +
+      '</div>' + OUTS;
+    spArt = null; spLabel('');
+    wireOut();
+    if (spOn()) { spStart(); }
+    else {
+      $('tt').onclick = function () { ttSpin(true); };
+      $('tt-stop').onclick = function () { ttSpin(false); };
+      ttSpin(ttUntil() > Date.now(), true);
+      setInterval(function () { if (ttOn && ttUntil() <= Date.now()) ttSpin(false); }, 30000);
+    }
     get('https://open.spotify.com/oembed?url=' + encodeURIComponent('https://open.spotify.com/' + sp.type + '/' + sp.id), function (err, txt) {
       if (err) return;
       var j; try { j = JSON.parse(txt); } catch (e) { return; }
-      if (j.title) $('tt-title').innerHTML = esc(j.title);
-      if (j.thumbnail_url) {
-        var l = $('tt-label');
-        l.style.backgroundImage = 'url("' + String(j.thumbnail_url).replace(/["\\]/g, '') + '")';
-        l.innerHTML = '';
-      }
+      if (j.title) ttDef.title = j.title;
+      if (j.thumbnail_url) ttDef.art = j.thumbnail_url;
+      if (!spSt || spSt.none) ttShowDefault();
     });
   }
 
@@ -451,34 +882,39 @@ body.night #dim{opacity:.78}
     var box = $('c-music'), sp = parseSpotify(cfg.music);
     if (sp) { renderTurntable(sp); return; }
     if (!cfg.music) {
-      box.style.padding = '24px';
-      box.innerHTML = '<div class="fx aic"><div class="art fx aic center">' +
-        svg(40, 1.5, '<g stroke="' + GREY + '"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></g>') +
-        '</div><div style="margin-left:16px;min-width:0"><div class="small" style="letter-spacing:.06em;color:' + ACC + '">MUSIC</div>' +
-        '<div style="font-size:19px;font-weight:500;margin-top:6px">未設定</div></div></div>' +
-        '<div class="hint" style="margin-top:24px">右下の歯車から、Apple Music か Spotify のプレイリストやアルバムの共有URLを登録すると、ここにプレーヤーが表示されます。</div>';
+      box.className = 'jp';
+      box.innerHTML = deckHead('音楽') +
+        '<div class="serif" style="font-size:30px;margin-top:40px">プレイリストが未設定です</div>' +
+        '<div class="hint" style="margin-top:14px">左下の歯車から、Spotify か Apple Music のプレイリストの共有URLを入れてください。</div>' + OUTS;
+      wireOut();
       return;
     }
-    box.style.padding = '12px';
+    box.className = 'jp';
     var u = String(cfg.music).replace('://music.apple.com', '://embed.music.apple.com');
     u += (u.indexOf('?') < 0 ? '?' : '&') + 'theme=dark';
-    box.innerHTML = '<iframe title="Apple Music" allow="autoplay *; encrypted-media *; fullscreen *" ' +
-      'sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="' + esc(u) + '"></iframe>';
+    box.innerHTML = deckHead('Apple Music') + '<iframe title="Apple Music" allow="autoplay *; encrypted-media *; fullscreen *" ' +
+      'sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="' + esc(u) + '"></iframe>' + OUTS;
+    wireOut();
   }
 
   /* ---------- 設定画面 ---------- */
-  var FIELDS = ['clockLabel', 'accent', 'place', 'lat', 'lon', 'music', 'spinMinutes', 'btShortcut', 'nightStart', 'nightEnd', 'reloadHours'];
+  var FIELDS = ['clockLabel', 'accent', 'place', 'lat', 'lon', 'music', 'spClientId', 'spinMinutes', 'btShortcut', 'seasonFx', 'nightStart', 'nightEnd', 'reloadHours'];
   $('gear').onclick = function () {
     for (var i = 0; i < FIELDS.length; i++) $('s_' + FIELDS[i]).value = cfg[FIELDS[i]];
+    $('s_redirect').innerHTML = esc(spRedirect());
+    $('s_spState').innerHTML = spTok() ? '接続済み' : '未接続';
     $('modal').style.display = 'block';
   };
-  $('s_close').onclick = function () { $('modal').style.display = 'none'; };
-  $('s_save').onclick = function () {
+  function saveCfg() {
     var c = {};
     for (var i = 0; i < FIELDS.length; i++) c[FIELDS[i]] = $('s_' + FIELDS[i]).value.replace(/^\s+|\s+$/g, '');
     try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { alert('保存できませんでした'); }
-    location.reload();
-  };
+    return c;
+  }
+  $('s_spLogin').onclick = function () { var c = saveCfg(); spLogin(c.spClientId); };
+  $('s_spLogout').onclick = function () { spSave(null); location.reload(); };
+  $('s_close').onclick = function () { $('modal').style.display = 'none'; };
+  $('s_save').onclick = function () { saveCfg(); location.reload(); };
   $('s_geo').onclick = function () {
     if (!navigator.geolocation) return alert('位置情報が使えません');
     navigator.geolocation.getCurrentPosition(function (p) {
@@ -496,26 +932,18 @@ body.night #dim{opacity:.78}
 
   /* ---------- 起動 ---------- */
   $('clabel').innerHTML = esc(cfg.clockLabel);
-  // スピーカー接続ボタン：ショートカットアプリの指定ショートカットを実行
-  if (cfg.btShortcut) {
-    $('btbtn').href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(cfg.btShortcut);
-    $('btbtn').style.display = '-webkit-flex'; $('btbtn').style.display = 'flex';
-  }
-  var accEls = document.querySelectorAll('.acc-c');
-  for (var a = 0; a < accEls.length; a++) accEls[a].style.color = ACC;
   $('sec').style.color = ACC;
-  $('holiday').style.color = ACC;
 
   fit();
   setTimeout(function () { $('stage').className = 'ready'; }, 50);
   window.addEventListener('resize', fit, false);
   window.addEventListener('orientationchange', function () { setTimeout(fit, 300); }, false);
 
+  fxInit();
   tick();
   loadWeather(); setInterval(loadWeather, 15 * 60e3);
   loadHolidays(); setInterval(loadHolidays, 24 * 3600e3);
-  renderMusic();
-  // 焼き付き防止：3分ごとに数pxずらす
+  spCallback(renderMusic);
   setInterval(function () { jx = Math.round(Math.random() * 8 - 4); jy = Math.round(Math.random() * 8 - 4); fit(); }, 3 * 60e3);
   var rh = +cfg.reloadHours;
   if (rh > 0) setTimeout(function () { location.reload(); }, rh * 3600e3);
