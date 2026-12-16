@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Kiosk">
 <meta name="theme-color" content="#171513">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Archivo:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Archivo:wght@400;500;600&amp;display=swap">
 <title>Kiosk</title>
 <style>
 /*
@@ -28,7 +28,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;color:#EDE4D3;
 .jp{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Archivo',sans-serif}
 .serif{font-family:'Fraunces','Hiragino Mincho ProN','Hiragino Sans',serif}
 .tab{font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum"}
-.muted{color:#A2988A}
+.muted{color:#C3B8A7}
 .fx{display:-webkit-box;display:-webkit-flex;display:flex}
 .col{-webkit-flex-direction:column;flex-direction:column}
 .between{-webkit-justify-content:space-between;justify-content:space-between}
@@ -37,7 +37,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;color:#EDE4D3;
 .aib{-webkit-align-items:baseline;align-items:baseline}
 .grow{-webkit-flex:1;flex:1;min-width:0}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lbl{font-size:13px;font-weight:500;color:#A2988A;letter-spacing:.02em}
+.lbl{font-size:17px;font-weight:500;color:#C3B8A7;letter-spacing:.01em}
 
 /* 1194×834 の固定ステージを画面に合わせて拡大縮小 */
 #stage{position:absolute;left:0;top:0;width:1194px;height:834px;-webkit-transform-origin:0 0;transform-origin:0 0}
@@ -46,35 +46,35 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;color:#EDE4D3;
 
 /* 時計（左上） */
 #z-clock{left:56px;top:48px;width:624px}
-#time{display:block;font-size:208px;line-height:.86;font-weight:300;letter-spacing:-.035em;
-  font-variation-settings:"opsz" 144;margin-top:22px;margin-left:-8px}
+#time{display:block;font-size:208px;line-height:.86;font-weight:400;letter-spacing:-.03em;
+  font-variation-settings:"opsz" 72;margin-top:22px;margin-left:-8px}
 #time .c{opacity:.45;margin:0 .02em}
-#sec{font-size:44px;font-weight:300;font-style:italic;margin-left:14px;font-variation-settings:"opsz" 144}
-#dateline{margin-top:26px}
-#date{font-size:30px;font-weight:400;font-variation-settings:"opsz" 48}
-#weekday{font-size:20px;margin-left:14px}
-#holiday{font-size:16px;margin-left:14px;padding:3px 10px;border-radius:12px;border:1px solid rgba(217,140,122,.5);color:#E3A493;display:none}
+#sec{font-size:48px;font-weight:400;font-style:italic;margin-left:14px;font-variation-settings:"opsz" 144}
+#dateline{margin-top:22px}
+#date{font-size:38px;font-weight:500;font-variation-settings:"opsz" 36}
+#weekday{font-size:26px;margin-left:16px}
+#holiday{font-size:19px;margin-left:14px;padding:3px 10px;border-radius:12px;border:1px solid rgba(217,140,122,.5);color:#E3A493;display:none}
 
-.rule{position:absolute;left:56px;top:418px;width:624px;height:1px;background:rgba(237,228,211,.12)}
+.rule{position:absolute;left:56px;top:398px;width:624px;height:1px;background:rgba(237,228,211,.12)}
 
 /* 天気（左下） */
-#z-wx{left:56px;top:446px;width:624px;height:348px}
-#wnow{margin-top:14px}
+#z-wx{left:56px;top:420px;width:624px;height:384px}
+#wnow{margin-top:10px}
 #wicon svg{display:block}
-#wtemp{font-size:92px;font-weight:300;line-height:.9;margin-left:14px;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
-#wside{margin-left:18px;font-size:13px;line-height:1.75}
-#wdesc{font-size:15px;color:#EDE4D3}
+#wtemp{font-size:96px;font-weight:400;line-height:.9;margin-left:14px;letter-spacing:-.03em;font-variation-settings:"opsz" 72}
+#wside{margin-left:22px;font-size:18px;line-height:1.6}
+#wdesc{font-size:22px;font-weight:500;color:#EDE4D3}
 .strip{position:absolute;left:0;right:0}
 .strip>div{-webkit-flex:1;flex:1;text-align:center}
-.strip svg{display:block;margin:6px auto}
-#hourly{top:168px}
-#hourly .h{font-size:12px}
-#hourly .t{font-size:15px}
-#week{top:256px;padding-top:12px;border-top:1px solid rgba(237,228,211,.1)}
-#week .d{font-size:13px}
-#week .hl{font-size:13px}
+.strip svg{display:block;margin:7px auto}
+#hourly{top:156px}
+#hourly .h{font-size:16px}
+#hourly .t{font-size:22px;font-weight:500}
+#week{top:262px;padding-top:12px;border-top:1px solid rgba(237,228,211,.1)}
+#week .d{font-size:17px}
+#week .hl{font-size:19px;font-weight:500}
 #week .hi{color:#EDE4D3}
-#week .p{display:block;font-size:11px;color:#94B4D4;height:14px;margin-top:2px}
+#week .p{display:block;font-size:15px;color:#A9C6E2;height:18px;margin-top:3px}
 
 /* デッキ（右）：主役のレコードプレーヤー */
 #c-music{position:absolute;left:724px;top:40px;width:422px;height:754px;box-sizing:border-box;padding:28px 32px;border-radius:30px;
@@ -108,24 +108,24 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;color:#EDE4D3;
 #c-music.on .arm{-webkit-transform:rotate(0);transform:rotate(0)}
 
 #tt-title{font-size:34px;font-weight:400;line-height:1.2;margin-top:40px;font-variation-settings:"opsz" 48}
-#tt-artist{font-size:16px;margin-top:8px;min-height:20px}
+#tt-artist{font-size:20px;margin-top:8px;min-height:24px}
 #tt-ctrl{position:absolute;left:32px;right:32px;bottom:30px}
-.bar{height:3px;border-radius:2px;background:rgba(237,228,211,.12);overflow:hidden}
-#sp-fill{height:3px;width:0;background:#C9A464}
-.times{font-size:12px;margin-top:8px}
+.bar{height:4px;border-radius:2px;background:rgba(237,228,211,.12);overflow:hidden}
+#sp-fill{height:4px;width:0;background:#C9A464}
+.times{font-size:16px;margin-top:8px}
 .btns{margin-top:14px}
 .mb{width:56px;height:56px;border:0;border-radius:50%;background:transparent;color:#EDE4D3;padding:0;margin:0 18px;cursor:pointer}
 .mb svg{display:block;margin:0 auto}
 .mb.play{width:76px;height:76px;background:#C9A464;color:#171513;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.35)}
 .mb:active{opacity:.6}
 .mb[disabled]{opacity:.25}
-.tt-go{position:absolute;left:32px;right:32px;bottom:34px;font-size:15px;text-align:center}
+.tt-go{position:absolute;left:32px;right:32px;bottom:34px;font-size:18px;text-align:center}
 .api .tt-go{display:none}
 .noapi #tt-ctrl{display:none}
 #tt-stop{display:none;margin-right:10px;height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(237,228,211,.07);color:#EDE4D3;font-size:14px}
 #c-music.noapi.on #tt-stop{display:block}
 #c-music iframe{width:100%;height:470px;border:0;border-radius:18px;background:transparent;margin-top:22px;display:block}
-.hint{font-size:14px;line-height:1.8;color:#A2988A}
+.hint{font-size:16px;line-height:1.8;color:#C3B8A7}
 
 @-webkit-keyframes spin{from{-webkit-transform:rotate(0)}to{-webkit-transform:rotate(360deg)}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -137,10 +137,10 @@ body.night .disc{-webkit-animation-play-state:paused!important;animation-play-st
   -webkit-transform:translateY(110%);transform:translateY(110%);-webkit-transition:-webkit-transform .35s;transition:transform .35s}
 #outs.open{visibility:visible;-webkit-transform:translateY(0);transform:translateY(0)}
 #outs h3{margin:0;font-size:18px;font-weight:500}
-.dev{width:100%;height:56px;border:0;background:transparent;color:#EDE4D3;padding:0 4px;text-align:left;font-size:15px;border-top:1px solid rgba(237,228,211,.08)}
+.dev{width:100%;height:62px;border:0;background:transparent;color:#EDE4D3;padding:0 4px;text-align:left;font-size:18px;border-top:1px solid rgba(237,228,211,.08)}
 .dev:first-child{border-top:0}
 .dev .di{width:36px;color:#A2988A}
-.dev .dt{display:block;font-size:12px;color:#A2988A;margin-top:2px}
+.dev .dt{display:block;font-size:14px;color:#C3B8A7;margin-top:2px}
 .dev .ck{color:#C9A464}
 .dev:active{background:rgba(237,228,211,.05)}
 #outlist{margin-top:10px}
@@ -206,7 +206,7 @@ button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
 <button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
 
 <div id="modal"><div class="box jp">
-  <h2>設定 <span class="muted" style="font-size:13px;font-weight:400">ver 2026-12-14c</span></h2>
+  <h2>設定 <span class="muted" style="font-size:13px;font-weight:400">ver 2026-12-16a</span></h2>
   <div class="fx row">
     <div><label for="s_clockLabel">時計の見出し</label><input id="s_clockLabel"></div>
     <div><label for="s_accent">アクセント色（空欄で真鍮色）</label><input id="s_accent" placeholder="#C9A464"></div>
@@ -297,7 +297,7 @@ button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
   }
 
   /* ---------- アイコン（線画SVG） ---------- */
-  var CREAM = '#EDE4D3', GREY = '#A2988A', BLUE = '#94B4D4';
+  var CREAM = '#EDE4D3', GREY = '#C3B8A7', BLUE = '#A9C6E2';
   function svg(size, sw, body) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke-width="' + sw +
       '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
@@ -305,7 +305,7 @@ button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
   var CLOUD = 'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z';
   var CLOUD_HI = 'M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 15z';
   function icon(code, day, size) {
-    var sw = size > 30 ? 1.3 : 1.5;
+    var sw = size > 30 ? 1.5 : 1.8;
     if (code <= 1) {
       if (!day) return svg(size, sw, '<path stroke="' + GREY + '" d="M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5z"></path>');
       return svg(size, sw, '<g stroke="' + ACC + '"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></g>');
@@ -362,17 +362,17 @@ button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
       var c = j.current, hr = j.hourly, dl = j.daily;
       $('wplace').innerHTML = esc(cfg.place) + 'の天気';
       $('wdesc').innerHTML = LABEL[c.weather_code] || '—';
-      $('wicon').innerHTML = icon(c.weather_code, c.is_day, 52);
+      $('wicon').innerHTML = icon(c.weather_code, c.is_day, 58);
       $('wtemp').innerHTML = Math.round(c.temperature_2m) + '°';
       FX.wx = c.weather_code; fxSet(fxPick());
       $('whl').innerHTML = '最高 ' + Math.round(dl.temperature_2m_max[0]) + '° 最低 ' + Math.round(dl.temperature_2m_min[0]) + '°';
       $('whw').innerHTML = '湿度 ' + c.relative_humidity_2m + '%　風 ' + Math.round(c.wind_speed_10m) + 'm/s';
       var now = String(c.time).slice(0, 13), idx = 0;
       for (var i = 0; i < hr.time.length; i++) if (hr.time[i].slice(0, 13) === now) { idx = i; break; }
-      var h = '<div><span class="h muted">今</span>' + icon(c.weather_code, c.is_day, 22) +
+      var h = '<div><span class="h muted">今</span>' + icon(c.weather_code, c.is_day, 28) +
         '<span class="t serif">' + Math.round(c.temperature_2m) + '°</span></div>';
       for (var k = idx + 1; k <= idx + 6 && k < hr.time.length; k++) {
-        h += '<div><span class="h muted">' + (+hr.time[k].slice(11, 13)) + '時</span>' + icon(hr.weather_code[k], hr.is_day[k], 22) +
+        h += '<div><span class="h muted">' + (+hr.time[k].slice(11, 13)) + '時</span>' + icon(hr.weather_code[k], hr.is_day[k], 28) +
           '<span class="t serif">' + Math.round(hr.temperature_2m[k]) + '°</span></div>';
       }
       $('hourly').innerHTML = h;
@@ -380,7 +380,7 @@ button:focus-visible{outline:2px solid #C9A464;outline-offset:2px}
       for (var q = 1; q < dl.time.length && q <= 5; q++) {
         var dp = dl.time[q].split('-'), dd = new Date(+dp[0], +dp[1] - 1, +dp[2]);
         var pr = dl.precipitation_probability_max ? dl.precipitation_probability_max[q] : null;
-        w += '<div><span class="d muted">' + (q === 1 ? '明日' : WD[dd.getDay()]) + '</span>' + icon(dl.weather_code[q], 1, 22) +
+        w += '<div><span class="d muted">' + (q === 1 ? '明日' : WD[dd.getDay()]) + '</span>' + icon(dl.weather_code[q], 1, 28) +
           '<span class="hl tab"><span class="hi">' + Math.round(dl.temperature_2m_max[q]) + '°</span> <span class="muted">' +
           Math.round(dl.temperature_2m_min[q]) + '°</span></span>' +
           '<span class="p tab">' + (pr != null && pr >= 30 ? '雨 ' + pr + '%' : '') + '</span></div>';
